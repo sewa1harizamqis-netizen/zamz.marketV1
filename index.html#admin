@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zamz.logo.market - Jasa Logo JB & QRIS 500p</title>
+  <style>
+    :root {
+      --bg-dark: #090615;
+      --card-bg: rgba(20, 15, 40, 0.82);
+      --primary: #8b5cf6;
+      --secondary: #06b6d4;
+      --accent: #ec4899;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --success: #22c55e;
+      --border: rgba(139, 92, 246, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 20%, #1e1145 0%, #090615 55%, #04030b 100%);
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      z-index: -1;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .orb-1 { width: 340px; height: 340px; background: var(--primary); top: -80px; left: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--secondary); bottom: -60px; right: -60px; animation-delay: -5s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--accent); top: 45%; left: 60%; animation-delay: -8s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -40px) scale(1.15); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.97);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 6, 21, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a78bfa, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+    .sound-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 16px 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #ddd6fe;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #c4b5fd, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
+    .price-pill {
+      display: inline-block;
+      background: rgba(6, 182, 212, 0.18);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.2s, box-shadow 0.25s;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45); }
+    .btn:active { transform: scale(0.95); }
+    .btn-secondary { background: linear-gradient(135deg, #0284c7, #06b6d4); }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 10px; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      box-shadow: none;
+      color: var(--muted);
+    }
+
+    .steps-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0 32px;
+    }
+    .step-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .step-chip.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      animation: fadeIn 0.4s ease;
+    }
+    .panel.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .panel-title h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .panel-title p { color: var(--muted); font-size: 0.94rem; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .menu-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .menu-card:hover { border-color: var(--secondary); transform: translateY(-4px); }
+    .menu-card h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .menu-card .price { font-size: 1.25rem; font-weight: 800; color: #38bdf8; margin-bottom: 12px; }
+    .menu-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px; }
+    .menu-card .btn { width: 100%; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 14px 0 26px;
+    }
+    .gallery-item {
+      background: rgba(15, 23, 42, 0.7);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.25s;
+      position: relative;
+    }
+    .gallery-item:hover { transform: scale(1.03); border-color: var(--secondary); }
+    .gallery-item.selected {
+      border-color: var(--success);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+    }
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      padding: 7px 8px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.93rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--secondary); }
+    .info-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #a5f3fc;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .helper-note { font-size: 0.82rem; color: #94a3b8; margin-top: 6px; }
+
+    .order-summary {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px auto 20px;
+      max-width: 520px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      text-align: left;
+    }
+    .qris-admin-box {
+      display: none;
+      margin: 18px auto;
+      max-width: 280px;
+      background: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.35);
+    }
+    .qris-admin-box.show { display: block; animation: fadeIn 0.35s ease; }
+    .qris-admin-box img { width: 100%; border-radius: 10px; display: block; }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    /* ADMIN PANEL STYLES */
+    .admin-section {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    .admin-section h3 {
+      margin-bottom: 14px;
+      color: #c4b5fd;
+      font-size: 1.15rem;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .admin-item {
+      background: rgba(9, 6, 21, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 8px;
+    }
+    .admin-item img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .admin-item-name {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      padding: 0 6px;
+    }
+    .qris-preview {
+      max-width: 180px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand" onclick="goHome()">zamz.logo.market</div>
+      <button type="button" id="soundToggle" class="sound-toggle">🔊 Suara: ON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- USER VIEW -->
+    <div id="user-view">
+      <section class="hero reveal active">
+        <span class="badge">⚡ PROSES CEPAT & DESAIN KEREN</span>
+        <h1>zamz.logo.market</h1>
+        <p>Pilih menu logo dulu, isi format pesanan, lalu pembayaran akan muncul setelahnya.</p>
+        <div class="price-pill">💸 Semua Harga: Rp 500 (500p)</div>
+      </section>
+
+      <div class="steps-bar">
+        <div id="chip-1" class="step-chip active">1. Pilih Menu</div>
+        <div id="chip-2" class="step-chip">2. Pilih Logo & Isi Format</div>
+        <div id="chip-3" class="step-chip">3. Pembayaran & Konfirmasi WA</div>
+      </div>
+
+      <!-- STEP 1: PILIH MENU -->
+      <section id="step-1" class="panel show">
+        <div class="panel-title">
+          <h2>Pilih Menu Logo</h2>
+          <p>Silakan pilih layanan yang ingin kamu pesan terlebih dahulu</p>
+        </div>
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>🔥 Logo JB</h3>
+            <div class="price">500p</div>
+            <p>Untuk store, konter, atau jual beli. Isi Nama Store, Nomor WA 1, dan WA 2 (opsional).</p>
+            <button type="button" class="btn sfx" onclick="goToStep2('jb')">Pilih Logo JB</button>
+          </div>
+          <div class="menu-card">
+            <h3>💳 Logo QRIS</h3>
+            <div class="price">500p</div>
+            <p>Template scan QRIS keren. Isi Nama Store, Nomor WA, Nama Instagram (opsional), dan kirim foto QRIS ke admin di WhatsApp.</p>
+            <button type="button" class="btn btn-secondary sfx" onclick="goToStep2('qris')">Pilih Logo QRIS</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: GALERI LOGO & FORM -->
+      <section id="step-2" class="panel">
+        <div class="panel-title">
+          <h2 id="step2-heading">Pilih Desain & Isi Format</h2>
+          <p>Klik salah satu contoh logo di bawah, lalu isi data pesananmu</p>
+        </div>
+
+        <div id="gallery-jb" style="display: none;">
+          <h4 style="color: #c4b5fd;">Contoh Logo JB:</h4>
+          <div id="gallery-jb-grid" class="gallery-grid"></div>
+        </div>
+
+        <div id="gallery-qris" style="display: none;">
+          <h4 style="color: #67e8f9;">Contoh Logo QRIS:</h4>
+          <div id="gallery-qris-grid" class="gallery-grid"></div>
+        </div>
+
+        <form id="form-jb" style="display: none;" onsubmit="goToStep3(event, 'jb')">
+          <div class="form-group">
+            <label for="jb-store">Nama Store *</label>
+            <input type="text" id="jb-store" placeholder="Contoh: FZOR KONTER" required />
+          </div>
+          <div class="form-group">
+            <label for="jb-wa1">Nomor WA 1 *</label>
+            <input type="tel" id="jb-wa1" placeholder="Contoh: 085123456789" required />
+          </div>
+          <div class="form-group">
+            <label for="jb-wa2">Nomor WA 2 (Opsional)</label>
+            <input type="tel" id="jb-wa2" placeholder="Kosongkan jika tidak ada" />
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-outline sfx" onclick="backToStep1()">← Kembali</button>
+            <button type="submit" class="btn sfx">🛍️ Beli Logo JB (500p)</button>
+          </div>
+        </form>
+
+        <form id="form-qris" style="display: none;" onsubmit="goToStep3(event, 'qris')">
+          <div class="form-group">
+            <label for="qris-store">Nama Store *</label>
+            <input type="text" id="qris-store" placeholder="Contoh: FZOR KONTER" required />
+          </div>
+          <div class="info-box">
+            📌 Silakan kirim foto QRIS ke admin di WhatsApp.
+          </div>
+          <div class="form-group">
+            <label for="qris-wa">Nomor WA *</label>
+            <input type="tel" id="qris-wa" placeholder="Contoh: 085123456789" required />
+          </div>
+          <div class="form-group">
+            <label for="qris-ig">Nama Instagram (Opsional)</label>
+            <input type="text" id="qris-ig" placeholder="Contoh: @zamz.logo.market" />
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-outline sfx" onclick="backToStep1()">← Kembali</button>
+            <button type="submit" class="btn btn-secondary sfx">🛍️ Beli Logo QRIS (500p)</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 3: PEMBAYARAN -->
+      <section id="step-3" class="panel" style="text-align: center;">
+        <div class="panel-title">
+          <h2 style="color: #86efac;">💳 Pembayaran</h2>
+          <p>Klik tombol <strong>Bayar</strong> untuk memunculkan QRIS Admin (Nominal: <strong>Rp 500</strong>)</p>
+        </div>
+
+        <div id="order-summary" class="order-summary"></div>
+
+        <button type="button" id="btn-bayar" class="btn sfx" onclick="showAdminQris()">
+          Bayar (Munculkan QRIS Admin)
+        </button>
+
+        <div id="qris-admin-box" class="qris-admin-box">
+          <img id="qris-admin-img" src="1001059623_2.jpg" alt="QRIS Admin Polos" />
+          <p style="color: #111827; font-size: 0.86rem; font-weight: 700; margin-top: 8px;">
+            Scan QRIS Admin • Rp 500
+          </p>
+        </div>
+
+        <div id="confirm-wa-area" style="display: none; margin-top: 18px;">
+          <p class="helper-note" style="color: #fde68a; margin-bottom: 12px;">
+            Sudah transfer? Klik tombol di bawah untuk konfirmasi pembayaran & desain ke WA Admin.
+          </p>
+          <button type="button" class="btn btn-wa sfx" onclick="kirimKeWhatsApp()">
+            💬 Konfirmasi ke WA Admin
+          </button>
+        </div>
+
+        <div class="actions-row" style="margin-top: 24px;">
+          <button type="button" class="btn btn-outline sfx" onclick="backToStep2()">← Ubah Pesanan</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ADMIN LOGIN (HIDDEN) -->
+    <section id="admin-login-panel" class="panel" style="max-width: 440px; margin: 40px auto;">
+      <div class="panel-title">
+        <h2>🔐 Login Admin</h2>
+        <p>Masukkan password untuk mengelola website</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="admin-pass-input">Password Admin</label>
+          <input type="password" id="admin-pass-input" placeholder="Masukkan password..." required />
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn btn-outline sfx" onclick="goHome()">← Kembali</button>
+          <button type="submit" class="btn sfx">Masuk</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADMIN DASHBOARD (HIDDEN) -->
+    <section id="admin-dashboard-panel" class="panel">
+      <div class="panel-title">
+        <h2>⚙️ Dashboard Admin</h2>
+        <p>Kelola nomor WA, password, foto QRIS, dan galeri logo</p>
+      </div>
+
+      <!-- 1. WA & Password -->
+      <div class="admin-section">
+        <h3>📱 Nomor WA & Password Admin</h3>
+        <div class="form-group">
+          <label for="set-wa">Nomor WA Admin (awalan 62)</label>
+          <input type="tel" id="set-wa" placeholder="6285180631438" />
+        </div>
+        <div class="form-group">
+          <label for="set-pass">Password Admin Baru</label>
+          <input type="text" id="set-pass" placeholder="Password baru..." />
+        </div>
+        <button type="button" class="btn btn-wa btn-sm sfx" onclick="saveBasicSettings()">💾 Simpan WA & Password</button>
+      </div>
+
+      <!-- 2. Foto QRIS Admin -->
+      <div class="admin-section">
+        <h3>💳 Foto QRIS Admin</h3>
+        <img id="admin-qris-preview" class="qris-preview" src="1001059623_2.jpg" alt="Preview QRIS" />
+        <div class="form-group">
+          <label for="qris-file">Upload Foto QRIS Baru</label>
+          <input type="file" id="qris-file" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label for="qris-url">Atau Masukkan URL / Nama File Gambar</label>
+          <input type="text" id="qris-url" placeholder="Contoh: qris-baru.jpg atau https://..." />
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm sfx" onclick="saveQrisSettings()">💾 Simpan Foto QRIS</button>
+      </div>
+
+      <!-- 3. Tambah Logo -->
+      <div class="admin-section">
+        <h3>➕ Tambah Contoh Logo Baru</h3>
+        <div class="form-group">
+          <label for="new-logo-type">Kategori Logo</label>
+          <select id="new-logo-type">
+            <option value="jb">Logo JB</option>
+            <option value="qris">Logo QRIS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="new-logo-name">Nama / Judul Logo</label>
+          <input type="text" id="new-logo-name" placeholder="Contoh: Logo JB #3" />
+        </div>
+        <div class="form-group">
+          <label for="new-logo-file">Upload Foto Logo</label>
+          <input type="file" id="new-logo-file" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label for="new-logo-url">Atau Masukkan URL / Nama File</label>
+          <input type="text" id="new-logo-url" placeholder="Kosongkan jika sudah upload foto" />
+        </div>
+        <button type="button" class="btn btn-sm sfx" onclick="addNewLogo()">➕ Tambah ke Galeri</button>
+      </div>
+
+      <!-- 4. Kelola Logo JB -->
+      <div class="admin-section">
+        <h3>🔥 Daftar Logo JB</h3>
+        <div id="admin-jb-list" class="admin-grid"></div>
+      </div>
+
+      <!-- 5. Kelola Logo QRIS -->
+      <div class="admin-section">
+        <h3>💳 Daftar Logo QRIS</h3>
+        <div id="admin-qris-list" class="admin-grid"></div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-danger btn-sm sfx" onclick="resetDefaults()">🔄 Reset ke Default</button>
+        <button type="button" class="btn btn-outline btn-sm sfx" onclick="goHome()">← Lihat Website</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 <strong>zamz.logo.market</strong> • WA Admin: <span id="footer-wa">6285180631438</span>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'zamz_logo_market_data_v1';
+
+    const DEFAULT_DATA = {
+      adminWa: '6285180631438',
+      adminPass: 'admin123',
+      qrisImg: '1001059623_2.jpg',
+      logosJB: [
+        { name: 'Logo JB #1', src: '1001059630_2.png' },
+        { name: 'Logo JB #2', src: '1001059631_2.png' }
+      ],
+      logosQRIS: [
+        { name: 'Logo QRIS #1', src: '1001059632_2.png' },
+        { name: 'Logo QRIS #2', src: '1001059633_2.png' },
+        { name: 'Logo QRIS #3', src: '1001059634_2.png' },
+        { name: 'Logo QRIS #4', src: '1001059635_2.png' },
+        { name: 'Logo QRIS #5', src: '1001059636_2.png' },
+        { name: 'Logo QRIS #6', src: '1001059637_2.png' },
+        { name: 'Logo QRIS #7', src: '1001059642_2.png' }
+      ]
+    };
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      appData = data;
+      renderAll();
+    }
+
+    let appData = loadData();
+    let soundEnabled = true;
+    let currentType = 'jb';
+    let selectedDesign = '';
+    let currentOrderText = '';
+    let isAdminLoggedIn = false;
+
+    // RENDER GALLERIES & CONFIG
+    function renderAll() {
+      document.getElementById('footer-wa').textContent = appData.adminWa;
+      document.getElementById('qris-admin-img').src = appData.qrisImg;
+      document.getElementById('admin-qris-preview').src = appData.qrisImg;
+
+      // User Gallery JB
+      const jbGrid = document.getElementById('gallery-jb-grid');
+      jbGrid.innerHTML = '';
+      appData.logosJB.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item sfx' + (idx === 0 ? ' selected' : '');
+        div.onclick = () => selectDesign(div, item.name);
+        div.innerHTML = `<img src="${item.src}" alt="${item.name}" /><div class="gallery-caption">${item.name}</div>`;
+        jbGrid.appendChild(div);
+      });
+
+      // User Gallery QRIS
+      const qrisGrid = document.getElementById('gallery-qris-grid');
+      qrisGrid.innerHTML = '';
+      appData.logosQRIS.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item sfx' + (idx === 0 ? ' selected' : '');
+        div.onclick = () => selectDesign(div, item.name);
+        div.innerHTML = `<img src="${item.src}" alt="${item.name}" /><div class="gallery-caption">${item.name}</div>`;
+        qrisGrid.appendChild(div);
+      });
+
+      // Admin Lists
+      renderAdminList('jb', 'admin-jb-list', appData.logosJB);
+      renderAdminList('qris', 'admin-qris-list', appData.logosQRIS);
+
+      // Admin Inputs
+      document.getElementById('set-wa').value = appData.adminWa;
+      document.getElementById('set-pass').value = appData.adminPass;
+    }
+
+    function renderAdminList(type, containerId, list) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      list.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'admin-item';
+        card.innerHTML = `
+          <img src="${item.src}" alt="${item.name}" />
+          <div class="admin-item-name">${item.name}</div>
+          <button type="button" class="btn btn-danger btn-sm sfx" onclick="deleteLogo('${type}', ${index})">Hapus</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ROUTE CHECK (#admin or ?admin)
+    function checkRoute() {
+      const hash = window.location.hash.toLowerCase();
+      const search = window.location.search.toLowerCase();
+      const wantAdmin = hash === '#admin' || search.includes('admin');
+
+      if (wantAdmin) {
+        document.getElementById('user-view').style.display = 'none';
+        if (isAdminLoggedIn) {
+          document.getElementById('admin-login-panel').classList.remove('show');
+          document.getElementById('admin-dashboard-panel').classList.add('show');
+        } else {
+          document.getElementById('admin-dashboard-panel').classList.remove('show');
+          document.getElementById('admin-login-panel').classList.add('show');
+        }
+      } else {
+        document.getElementById('admin-login-panel').classList.remove('show');
+        document.getElementById('admin-dashboard-panel').classList.remove('show');
+        document.getElementById('user-view').style.display = 'block';
+      }
+    }
+
+    window.addEventListener('hashchange', checkRoute);
+
+    function goHome() {
+      if (window.location.hash === '#admin') {
+        history.pushState('', document.title, window.location.pathname + window.location.search);
+      }
+      if (window.location.search.includes('admin')) {
+        window.location.href = window.location.pathname;
+        return;
+      }
+      checkRoute();
+      setStep(1);
+    }
+
+    // ADMIN ACTIONS
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass-input').value;
+      if (pass === appData.adminPass) {
+        isAdminLoggedIn = true;
+        document.getElementById('admin-pass-input').value = '';
+        checkRoute();
+      } else {
+        alert('Password salah!');
+      }
+    }
+
+    function saveBasicSettings() {
+      const wa = document.getElementById('set-wa').value.trim();
+      const pass = document.getElementById('set-pass').value.trim();
+      if (!wa || !pass) return alert('Nomor WA dan Password tidak boleh kosong!');
+      appData.adminWa = wa;
+      appData.adminPass = pass;
+      saveData(appData);
+      alert('Nomor WA & Password berhasil disimpan!');
+    }
+
+    function saveQrisSettings() {
+      const fileInput = document.getElementById('qris-file');
+      const urlInput = document.getElementById('qris-url').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          appData.qrisImg = e.target.result;
+          saveData(appData);
+          fileInput.value = '';
+          alert('Foto QRIS berhasil diperbarui!');
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) {
+        appData.qrisImg = urlInput;
+        saveData(appData);
+        document.getElementById('qris-url').value = '';
+        alert('Foto QRIS berhasil diperbarui!');
+      } else {
+        alert('Pilih file foto atau masukkan URL gambar terlebih dahulu.');
+      }
+    }
+
+    function addNewLogo() {
+      const type = document.getElementById('new-logo-type').value;
+      const name = document.getElementById('new-logo-name').value.trim();
+      const fileInput = document.getElementById('new-logo-file');
+      const urlInput = document.getElementById('new-logo-url').value.trim();
+
+      if (!name) return alert('Masukkan nama/judul logo!');
+
+      const pushLogo = (src) => {
+        if (type === 'jb') appData.logosJB.push({ name, src });
+        else appData.logosQRIS.push({ name, src });
+        saveData(appData);
+        document.getElementById('new-logo-name').value = '';
+        document.getElementById('new-logo-url').value = '';
+        fileInput.value = '';
+        alert('Logo baru berhasil ditambahkan!');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => pushLogo(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) {
+        pushLogo(urlInput);
+      } else {
+        alert('Upload foto logo atau masukkan URL/nama file!');
+      }
+    }
+
+    function deleteLogo(type, index) {
+      if (!confirm('Hapus logo ini dari galeri?')) return;
+      if (type === 'jb') {
+        if (appData.logosJB.length <= 1) return alert('Minimal harus ada 1 Logo JB.');
+        appData.logosJB.splice(index, 1);
+      } else {
+        if (appData.logosQRIS.length <= 1) return alert('Minimal harus ada 1 Logo QRIS.');
+        appData.logosQRIS.splice(index, 1);
+      }
+      saveData(appData);
+    }
+
+    function resetDefaults() {
+      if (!confirm('Yakin reset semua pengaturan ke default awal?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderAll();
+      alert('Data berhasil direset ke default.');
+    }
+
+    // SOUND & BACKGROUND
+    let audioCtx;
+    function playClickSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.12);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.sfx') || e.target.tagName === 'BUTTON') playClickSound();
+    });
+
+    document.getElementById('soundToggle').addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      this.textContent = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+    });
+
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const particles = Array.from({ length: 60 }, (_, i) => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.2 + 0.8,
+      dx: (Math.random() - 0.5) * 0.6,
+      dy: (Math.random() - 0.5) * 0.6,
+      color: i % 3 === 0 ? '#a78bfa' : i % 3 === 1 ? '#38bdf8' : '#f472b6'
+    }));
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.7;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // STEPS NAVIGATION
+    function setStep(num) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById('step-' + n).classList.toggle('show', n === num);
+        document.getElementById('chip-' + n).classList.toggle('active', n === num);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep2(type) {
+      currentType = type;
+      const isJB = type === 'jb';
+      document.getElementById('step2-heading').textContent = isJB ? 'Pilih Logo JB & Isi Format' : 'Pilih Logo QRIS & Isi Format';
+      document.getElementById('gallery-jb').style.display = isJB ? 'block' : 'none';
+      document.getElementById('form-jb').style.display = isJB ? 'block' : 'none';
+      document.getElementById('gallery-qris').style.display = isJB ? 'none' : 'block';
+      document.getElementById('form-qris').style.display = isJB ? 'none' : 'block';
+      selectedDesign = isJB ? (appData.logosJB[0]?.name || 'Logo JB #1') : (appData.logosQRIS[0]?.name || 'Logo QRIS #1');
+      setStep(2);
+    }
+
+    function backToStep1() { setStep(1); }
+    function backToStep2() { setStep(2); }
+
+    function selectDesign(el, name) {
+      el.parentElement.querySelectorAll('.gallery-item').forEach((item) => item.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedDesign = name;
+    }
+
+    function goToStep3(event, type) {
+      event.preventDefault();
+      if (type === 'jb') {
+        const store = document.getElementById('jb-store').value.trim();
+        const wa1 = document.getElementById('jb-wa1').value.trim();
+        const wa2 = document.getElementById('jb-wa2').value.trim() || '-';
+        currentOrderText =
+          `Halo Admin zamz.logo.market, saya ingin pesan *LOGO JB* (500p)\n\n` +
+          `• Desain Pilihan: ${selectedDesign}\n` +
+          `• Nama Store: ${store}\n` +
+          `• Nomor WA 1: ${wa1}\n` +
+          `• Nomor WA 2: ${wa2}\n\n` +
+          `Saya sudah melakukan pembayaran, mohon diproses.`;
+      } else {
+        const store = document.getElementById('qris-store').value.trim();
+        const wa = document.getElementById('qris-wa').value.trim();
+        const ig = document.getElementById('qris-ig').value.trim() || '-';
+        currentOrderText =
+          `Halo Admin zamz.logo.market, saya ingin pesan *LOGO QRIS* (500p)\n\n` +
+          `• Desain Pilihan: ${selectedDesign}\n` +
+          `• Nama Store: ${store}\n` +
+          `• Nomor WA: ${wa}\n` +
+          `• Instagram: ${ig}\n` +
+          `• Foto QRIS: Silakan kirim foto QRIS ke admin di WhatsApp.\n\n` +
+          `Berikut saya konfirmasi pembayaran & desainnya.`;
+      }
+
+      document.getElementById('order-summary').textContent = currentOrderText;
+      document.getElementById('qris-admin-box').classList.remove('show');
+      document.getElementById('confirm-wa-area').style.display = 'none';
+      setStep(3);
+    }
+
+    function showAdminQris() {
+      document.getElementById('qris-admin-box').classList.add('show');
+      document.getElementById('confirm-wa-area').style.display = 'block';
+    }
+
+    function kirimKeWhatsApp() {
+      window.open(`https://wa.me/${appData.adminWa}?text=${encodeURIComponent(currentOrderText)}`, '_blank');
+    }
+
+    // INIT
+    renderAll();
+    checkRoute();
+  </script>
+</body>
+</html>
